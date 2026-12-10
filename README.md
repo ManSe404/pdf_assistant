@@ -10,8 +10,7 @@ the conversation. The problem, the approach and its limits are in the
 > features are added here. Everything that would come next (scans and OCR, folders, several
 > documents, a shared knowledge base) already exists in
 > [document-buddy](https://github.com/ManSe404/document-buddy), which is moving to the Mosaic
-> library. Bug fixes are still welcome. The decision is
-> [ADR 0002](docs/adr/0002-freeze-as-a-demo.md).
+> library. Bug fixes are still welcome; the rule is in [AGENTS.md](AGENTS.md).
 
 The app is also a small experiment. Every conversation is given, at random, one language model, a
 number of passages to retrieve and an amount of history to send to the model. Users rate answers with

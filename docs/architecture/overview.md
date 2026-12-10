@@ -2,8 +2,8 @@
 
 How pdf_assistant is built: one process, what happens to an uploaded PDF and to a question, the
 experiment, accounts and storage. The [context and container diagrams](../diagrams/context.md) show
-the same parts as pictures; why it is built on FastAPI without LangChain is in
-[ADR 0001](../adr/0001-rewrite-on-fastapi.md).
+the same parts as pictures; why it is built on FastAPI without LangChain is in the
+[vision](../product/vision.md#why-this-way).
 
 ## Shape
 

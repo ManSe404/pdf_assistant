@@ -2,7 +2,7 @@
 
 What pdf_assistant offers, read from its entry points: the HTTP routes in
 `backend/src/pdf_assistant/api/`, the pages in `client/src/routes/`, the scripts in `backend/bin/`
-and the static demo in `docs/demo/`. The project is [frozen as a demo](../../adr/0002-freeze-as-a-demo.md),
+and the static demo in `docs/demo/`. The project is [frozen as a demo](../../../AGENTS.md),
 so nothing here is planned; the statuses say what exists. Backend paths are relative to
 `backend/src/pdf_assistant/`.
 

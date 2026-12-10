@@ -21,8 +21,7 @@ with citations, a pluggable model layer and an online experiment, built without 
 also be tried in the browser.
 
 **The real case in this repository: the 2024 version.** The first version (Flask, Celery, Redis,
-LangChain 0.0.352, OpenAI SDK 0.27, Pinecone 2), as [ADR 0001](../adr/0001-rewrite-on-fastapi.md)
-records it:
+LangChain 0.0.352, OpenAI SDK 0.27, Pinecone 2):
 
 - could not start, because `app/web/__init__.py` and `app/chat/__init__.py` were copies of other
   files;
@@ -61,37 +60,34 @@ How each part works is in the [architecture overview](../architecture/overview.m
 
 ## Why this way
 
-Only one decision has an ADR. For the others, this section says what the repository records and
-marks the rest open.
+This section says what the repository records about each choice and marks the rest open.
 
 - **Fix the 2024 app instead of rewriting it.** Lost: it could not start, it depended on the course's
   services, and its vote experiment was wrong. Both halves were rewritten, keeping what made the app
   worth having: the experiment (now one vote per answer, stored in the database, changeable and
-  withdrawable), the rewrite of follow-up questions and the PDF beside the conversation
-  ([ADR 0001](../adr/0001-rewrite-on-fastapi.md)).
+  withdrawable), the rewrite of follow-up questions and the PDF beside the conversation.
 - **A server, a Celery worker and Redis as separate processes.** Replaced by one process: PDFs are
   indexed in a small thread pool inside the API process, and by default nothing but the model
   provider runs outside it (SQLite, files and embedded Qdrant under `backend/data/`)
-  ([ADR 0001](../adr/0001-rewrite-on-fastapi.md), [architecture overview](../architecture/overview.md#shape)).
+  ([architecture overview](../architecture/overview.md#shape)).
   The limit that comes with it: embedded Qdrant holds a file lock, so more than one process needs a
   Qdrant server.
-- **LangChain for retrieval, prompts and streaming.** Dropped in the rewrite. The cost, recorded in
-  ADR 0001: retrieval, prompt building and streaming are this repository's own code
-  (`chat/rag.py`, `api/conversations.py`) and are maintained here. Open: ADR 0001 records the decision
-  and its cost, not why a current LangChain was not chosen instead.
+- **LangChain for retrieval, prompts and streaming.** Dropped in the rewrite. The cost: retrieval,
+  prompt building and streaming are this repository's own code (`chat/rag.py`,
+  `api/conversations.py`) and are maintained here. Open: why a current LangChain was not chosen
+  instead is not recorded.
 - **One fixed model provider, vector store, database and file storage.** Each is now a setting behind
   one small interface, with the same code path; tests replace each with a local stand-in
-  ([ADR 0001](../adr/0001-rewrite-on-fastapi.md), [configuration](../reference/configuration.md)).
+  ([configuration](../reference/configuration.md)).
   Each model in `CHAT_MODELS` can name its own provider, so the experiment can compare models from
   different providers, and Ollama is the choice for documents that must not leave the machine.
 - **One fixed model and retrieval setting, picked by hand.** Replaced by the experiment. The weight of
   a component is `(up + 1) / (up + down + 1)`, at least 0.1: the "+1" is one imaginary thumbs up, so a
   component nobody voted on yet gets tried, and the floor keeps a badly rated one from disappearing
-  (`chat/components.py`). No ADR.
+  (`chat/components.py`).
 - **Grow this app with scans and OCR, folders, several documents and a shared knowledge base.** Not
   done here: these already exist in [document-buddy](https://github.com/ManSe404/document-buddy),
-  which is moving to the Mosaic library, so pdf_assistant is frozen as a demo ([Status](#status),
-  [ADR 0002](../adr/0002-freeze-as-a-demo.md)).
+  which is moving to the Mosaic library, so pdf_assistant is frozen as a demo ([Status](#status)).
 
 ## For whom
 
@@ -150,7 +146,7 @@ That it solves the problem:
 
 ## Status
 
-**Frozen as a demo since 2026-11-10; no work planned** ([ADR 0002](../adr/0002-freeze-as-a-demo.md)).
+**Frozen as a demo since 2026-11-10; no work planned** ([AGENTS.md](../../AGENTS.md)).
 The app works, but no new features are added here. Everything that would come next (scans and OCR,
 folders, several documents, a shared knowledge base) already exists in
 [document-buddy](https://github.com/ManSe404/document-buddy), which is moving to the Mosaic library.
