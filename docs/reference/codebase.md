@@ -86,6 +86,7 @@ docs/                 this documentation; demo/ is the static interactive demo, 
 Dockerfile            one image: the built client and the API
 docker-compose.yml    the image on 127.0.0.1:8000 with a data volume and settings from .env
 .dockerignore, .gitignore  what stays out of the image and out of git
+AGENTS.md, CLAUDE.md  the rules for anyone changing the code; CLAUDE.md only imports AGENTS.md
 ```
 
 `client/build/` is listed in `.gitignore`, but three files under it (`index.html`, `favicon.png`,

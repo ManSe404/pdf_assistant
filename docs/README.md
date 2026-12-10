@@ -4,7 +4,7 @@ pdf_assistant is a conversation with one PDF: answers cite the page they come fr
 conversation is also a small experiment that users' votes steer. The top-level
 [README](../README.md) says how to run it in five minutes. These pages say how it works.
 
-**Status: frozen as a demo since 2026-11-10; no work planned** ([ADR 0002](adr/0002-freeze-as-a-demo.md)).
+**Status: frozen as a demo since 2026-11-10; no work planned** ([AGENTS.md](../AGENTS.md)).
 Bug fixes are still welcome; there is no roadmap.
 
 ## Reading order
@@ -15,15 +15,14 @@ Bug fixes are still welcome; there is no roadmap.
 | 2 | [Feature catalogue](product/features/README.md) | every feature, what the user can do with it, its status and where it is in the code | current | 2026-11-16 |
 | 3 | [Architecture overview](architecture/overview.md) | the one process, an upload and a question hop by hop, the experiment, accounts, data, tracing | current | 2026-11-16 |
 | 4 | [Diagrams](diagrams/context.md) | the C4 [context](diagrams/context.md) and [container](diagrams/container.md) views | current | 2026-11-16 |
-| 5 | [ADR 0001: rewrite on FastAPI without LangChain](adr/0001-rewrite-on-fastapi.md) | why the 2024 version was rewritten and what was kept | accepted | 2026-11-16 |
-| 6 | [ADR 0002: freeze as a demo](adr/0002-freeze-as-a-demo.md) | why no new features are added here | accepted | 2026-11-16 |
-| 7 | [Setup](guides/setup.md) | to run it locally, in Docker, through Ollama, with Supabase or Pinecone | current | 2026-11-16 |
-| 8 | [Development](guides/development.md) | the checks, the tests and the live end-to-end script (which cannot pass as written) | current | 2026-11-16 |
-| 9 | [Backend service](reference/services/backend.md) | what the FastAPI process does, how to run it, its start-up, settings and contracts | current | 2026-11-16 |
-| 10 | [Client](reference/services/client.md) | the pages, the commands, the one setting and the contracts of the web client | current | 2026-11-16 |
-| 11 | [Configuration](reference/configuration.md) | every setting with its default | current | 2026-11-16 |
-| 12 | [HTTP API](reference/api.md) | every route and the answer stream | current | 2026-11-16 |
-| 13 | [Codebase](reference/codebase.md) | the map of every tracked folder and the dependencies | current | 2026-11-16 |
+| 5 | [AGENTS.md](../AGENTS.md) | the rules every change must keep, the freeze among them | current | 2026-12-10 |
+| 6 | [Setup](guides/setup.md) | to run it locally, in Docker, through Ollama, with Supabase or Pinecone | current | 2026-11-16 |
+| 7 | [Development](guides/development.md) | the checks, the tests and the live end-to-end script (which cannot pass as written) | current | 2026-11-16 |
+| 8 | [Backend service](reference/services/backend.md) | what the FastAPI process does, how to run it, its start-up, settings and contracts | current | 2026-11-16 |
+| 9 | [Client](reference/services/client.md) | the pages, the commands, the one setting and the contracts of the web client | current | 2026-11-16 |
+| 10 | [Configuration](reference/configuration.md) | every setting with its default | current | 2026-11-16 |
+| 11 | [HTTP API](reference/api.md) | every route and the answer stream | current | 2026-11-16 |
+| 12 | [Codebase](reference/codebase.md) | the map of every tracked folder and the dependencies | current | 2026-11-16 |
 
 ## Other files here
 
